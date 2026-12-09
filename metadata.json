@@ -1,0 +1,6 @@
+{
+  "name": "KasaDefteri",
+  "description": "Aylık ve yıllık gelir gider takibi, harcama limiti uyarıları, dekont ekleme, OCR fatura tarama, CSV/PDF dışa aktarım ve bulut yedekleme destekli kişisel finans uygulaması.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

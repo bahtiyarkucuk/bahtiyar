@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User financial preferences and global limit settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "currency": { "type": "string", "enum": ["TRY", "USD", "EUR"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "monthlyGlobalLimit": { "type": "number" },
+        "pinEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "currency", "theme", "monthlyGlobalLimit", "pinEnabled", "createdAt", "updatedAt"]
+    },
+    "TrackedProfile": {
+      "title": "TrackedProfile",
+      "description": "Tracked person or family ledger profile (e.g. Küçük Ailesi, Arslan Ailesi).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Bank account, cash wallet, or savings account tracked under a profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "accountType": { "type": "string", "enum": ["bank", "cash", "savings", "card"] },
+        "initialBalance": { "type": "number" },
+        "institution": { "type": "string", "maxLength": 60 },
+        "interestRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "profileId", "name", "accountType", "initialBalance", "institution", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income, expense, or monthly bill payment entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isRecurring": { "type": "boolean" },
+        "billStatus": { "type": "string", "enum": ["paid", "pending", "none"] },
+        "hasReceipt": { "type": "boolean" },
+        "receiptId": { "type": "string", "maxLength": 128 },
+        "receiptName": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "enum": ["manual", "ocr", "recurring"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "profileId", "type", "amount", "category", "title", "notes",
+        "date", "accountId", "isRecurring", "billStatus", "hasReceipt",
+        "receiptId", "receiptName", "source", "createdAt", "updatedAt"
+      ]
+    },
+    "BudgetLimit": {
+      "title": "BudgetLimit",
+      "description": "Monthly spending limit and alert threshold for an expense category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "monthlyLimit": { "type": "number" },
+        "alertThreshold": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "profileId", "category", "monthlyLimit", "alertThreshold", "createdAt", "updatedAt"]
+    },
+    "ReceiptAttachment": {
+      "title": "ReceiptAttachment",
+      "description": "Compressed receipt or payment proof attached to a transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dataUrl": { "type": "string", "minLength": 1, "maxLength": 200000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "transactionId", "fileName", "mimeType", "dataUrl", "createdAt"]
+    },
+    "BackupLog": {
+      "title": "BackupLog",
+      "description": "Record of cloud backup verification checkpoints.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "transactionCount": { "type": "number" },
+        "accountCount": { "type": "number" },
+        "checksum": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "label", "transactionCount", "accountCount", "checksum", "createdAt"]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Borrowed FX, gold, or TRY debt record with conversion rate and repayment status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lenderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "purpose": { "type": "string", "maxLength": 80 },
+        "assetType": { "type": "string", "enum": ["TRY", "USD", "EUR", "XAU_GRAM", "XAU_QUARTER", "XAU_HALF", "XAU_FULL"] },
+        "quantity": { "type": "number" },
+        "paidQuantity": { "type": "number" },
+        "conversionRate": { "type": "number" },
+        "convertedTryTotal": { "type": "number" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "closedAt": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "profileId", "lenderName", "purpose", "assetType",
+        "quantity", "paidQuantity", "conversionRate", "convertedTryTotal",
+        "date", "dueDate", "status", "closedAt", "notes", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and preferences document."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/TrackedProfile" },
+      "description": "Tracked person or family profiles for separate monthly/yearly tracking."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User-owned bank and wallet accounts."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User-owned income, expense, and recurring payment transactions."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/BudgetLimit" },
+      "description": "User-owned category spending limit configurations."
+    },
+    "/users/{userId}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/ReceiptAttachment" },
+      "description": "User-owned compressed payment receipts and invoice scans."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupLog" },
+      "description": "User-owned cloud backup checkpoint logs."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecord" },
+      "description": "User-owned FX, gold, and TRY debt records."
+    }
+  }
+}
